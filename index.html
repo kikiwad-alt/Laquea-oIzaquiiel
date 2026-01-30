@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Izaquiel | Pintura em Laca Profissional</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{background:#e5e7eb;color:#1f2933}
+
+/* HEADER */
+.topo{
+  background:#0f172a;
+  padding:30px 20px;
+}
+.topo-container{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:25px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.topo img{height:80px}
+.topo-texto h1{
+  color:#ffffff;
+  font-size:34px;
+  line-height:1.2;
+}
+.topo-texto p{
+  color:#94a3b8;
+  font-size:16px;
+  margin-top:4px;
+}
+
+/* MENU */
+.menu{background:#020617;position:sticky;top:0;z-index:1000}
+.menu-container{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px}
+.menu-links{list-style:none;display:flex;gap:25px}
+.menu-links a{color:#e5e7eb;text-decoration:none;font-weight:500}
+.menu-links a:hover{color:#22c55e}
+.btn-menu{background:#22c55e;padding:8px 16px;border-radius:6px;color:#fff!important}
+
+/* PADRÃO SEÇÕES */
+section{padding:90px 20px}
+.container{max-width:1100px;margin:auto}
+h2{text-align:center;font-size:34px;margin-bottom:12px}
+.subtitulo{text-align:center;font-size:18px;color:#475569;margin-bottom:50px}
+
+/* FUNDOS DAS SEÇÕES */
+#trabalhos{background:#f8fafc}
+#servicos{background:#eef2ff}
+#sobre{background:#f1f5f9}
+#contato{background:#ecfeff}
+
+/* CARROSSEL */
+.carrossel{overflow:hidden}
+.carrossel-track{display:flex;gap:20px;animation:scroll 25s linear infinite}
+.carrossel img{width:320px;height:220px;object-fit:cover;border-radius:14px}
+@keyframes scroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* VIDEO */
+.video-demo video{width:100%;border-radius:16px;margin-top:50px}
+
+/* SERVIÇOS */
+.servicos-interativos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.card-servico{
+  background:#fff;
+  padding:32px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  transition:.35s;
+  display:flex;
+  flex-direction:column;
+}
+.card-servico:hover{
+  transform:translateY(-10px);
+  box-shadow:0 18px 45px rgba(0,0,0,.15);
+  border:2px solid #22c55e;
+}
+.card-servico h3{margin-bottom:12px}
+.card-servico p{margin-bottom:25px;color:#475569}
+.card-servico button{
+  background:#22c55e;
+  border:none;
+  padding:14px;
+  border-radius:10px;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+.card-servico button:hover{background:#16a34a}
+
+/* SOBRE */
+.sobre-box{
+  background:#ffffff;
+  border:3px solid #22c55e;
+  border-radius:20px;
+  padding:45px;
+  box-shadow:0 12px 35px rgba(0,0,0,.12);
+}
+.sobre-container{
+  display:flex;
+  gap:35px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.sobre-container img{
+  width:170px;height:170px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #22c55e;
+}
+.sobre-texto p{
+  margin-bottom:16px;
+  line-height:1.8;
+  color:#334155;
+}
+
+/* FORMULÁRIO */
+.formulario{
+  background:#ffffff;
+  padding:45px;
+  border-radius:20px;
+  max-width:750px;
+  margin:auto;
+  box-shadow:0 10px 35px rgba(0,0,0,.12);
+}
+.linha{display:flex;gap:25px;flex-wrap:wrap}
+.grupo{flex:1;min-width:240px;margin-bottom:22px}
+label{font-weight:600;margin-bottom:6px;display:block}
+input,textarea,select{
+  width:100%;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid #cbd5e1;
+}
+textarea{height:130px}
+input:focus,textarea:focus,select:focus{
+  outline:none;
+  border-color:#22c55e;
+  box-shadow:0 0 0 3px rgba(34,197,94,.25);
+}
+.formulario button{
+  width:100%;
+  padding:16px;
+  background:#22c55e;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:17px;
+  cursor:pointer;
+}
+.form-info{text-align:center;color:#475569;margin-top:18px}
+
+/* WHATSAPP */
+.whatsapp-float{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  background:#25d366;
+  width:34px;height:34px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  color:#fff;
+  text-decoration:none;
+  box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
+/* INSTAGRAM */
+.instagram-float{
+  position:fixed;
+  bottom:22px;
+  right:70px; /* fica ao lado do WhatsApp */
+  background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
+.instagram-float img{
+  width:18px;
+  height:18px;
+}
+
+
+/* FOOTER */
+footer{
+  background:#020617;
+  color:#fff;
+  text-align:center;
+  padding:30px;
+}
+.contato-wrapper{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:40px;
+  align-items:flex-start;
+}
+
+.contato-info{
+  background:#fff;
+  padding:35px;
+  border-radius:20px;
+  box-shadow:0 10px 35px rgba(0,0,0,.12);
+  border-left:6px solid #22c55e;
+}
+
+.contato-info h3{
+  font-size:22px;
+  margin-bottom:22px;
+  color:#0f172a;
+}
+
+.contato-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:18px;
+  font-size:16px;
+  color:#334155;
+}
+
+.contato-item img{
+  width:22px;
+  height:22px;
+}
+
+.contato-item a{
+  color:#0f172a;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.contato-item a:hover{
+  color:#22c55e;
+}
+
+@media(max-width:900px){
+  .contato-wrapper{
+    grid-template-columns:1fr;
+  }
+}
+.contato-wrapper{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:40px;
+  align-items:flex-start;
+}
+
+@media(max-width:900px){
+  .contato-wrapper{
+    grid-template-columns:1fr;
+  }
+}
+
+.atendimento-sp{
+  margin-top:20px;
+  padding:14px;
+  background:#f0fdf4;
+  border-left:4px solid #22c55e;
+  border-radius:10px;
+  font-weight:600;
+  color:#166534;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+  <div class="topo-container">
+    <img 
+      src="https://dummyimage.com/320x120/22c55e/ffffff&text=LAQUEAÇÃO+IZAQUIEL" 
+      alt="Laqueação Izaquiel"
+    >
+    <div class="topo-texto">
+      <h1>Izaquiel Oliveira</h1>
+      <p>Laca e Lustração de Móveis</p>
+    </div>
+  </div>
+</header>
+
+<nav class="menu">
+  <div class="menu-container">
+    <strong style="color:#fff">Serviços especializados em laqueação e Lustração de Móveis.</strong>
+    <strong style="color:#fff"></strong>
+    <ul class="menu-links">
+      <li><a href="#trabalhos">Trabalhos</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre" >Sobre</a></li>
+      <li><a href="#contato" class="btn-menu">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+</body>
+</html>
+
+
+<section id="trabalhos">
+  <div class="container">
+    <h2>Trabalhos Realizados</h2>
+    <p class="subtitulo">Acabamento premium em cada detalhe</p>
+
+    <div class="carrossel-wrapper" style="display:flex;align-items:center;gap:10px;justify-content:center;">
+      <button id="prev" style="padding:10px 16px;background:#22c55e;color:#fff;border:none;border-radius:8px;cursor:pointer;">&lt;</button>
+      
+      <div style="overflow:hidden; width:1000px;"> <!-- largura do carrossel visível -->
+        <div id="track" style="display:flex;transition:0.5s;gap:20px;">
+          <img src="foto1.jpeg" style="width:320px;height:220px;border-radius:14px;">
+          <img src="foto2.jpeg" style="width:320px;height:220px;border-radius:14px;">
+          <img src="foto3.jpeg" style="width:320px;height:220px;border-radius:14px;">
+          <img src="foto4.jpeg" style="width:320px;height:220px;border-radius:14px;">
+          <img src="foto5.jpeg" style="width:320px;height:220px;border-radius:14px;">
+          <img src="foto6.jpeg" style="width:320px;height:220px;border-radius:14px;">
+           <img src="foto7.jpeg" style="width:320px;height:220px;border-radius:14px;">
+            <img src="foto8.jpeg" style="width:320px;height:220px;border-radius:14px;">
+          <img src="foto9.jpeg" style="width:320px;height:220px;border-radius:14px;">
+             <img src="foto10.jpeg" style="width:320px;height:220px;border-radius:14px;">
+        </div>
+      </div>
+      
+      <button id="next" style="padding:10px 16px;background:#22c55e;color:#fff;border:none;border-radius:8px;cursor:pointer;">&gt;</button>
+    </div>
+  </div>
+  
+</section>
+<section id="videos">
+  <div class="container">
+    <h2>Vídeos Demonstrativos</h2>
+    <p class="subtitulo">Veja um pouco do meu trabalho em ação antes e depois</p>
+
+    <div class="carrossel-wrapper" style="display:flex;align-items:center;gap:10px;justify-content:center;">
+
+      <!-- Botão anterior -->
+      <button id="prevVideo" style="padding:10px 16px;background:#22c55e;color:#fff;border:none;border-radius:8px;cursor:pointer;">&lt;</button>
+
+      <!-- Área visível do carrossel -->
+      <div style="overflow:hidden; width:1000px;">
+        <div id="trackVideo" style="display:flex;transition:0.5s;gap:20px;">
+          <video width="320" height="220" controls>
+            <source src="Videoprojeto1.mp4" type="video/mp4">
+          </video>
+          <video width="320" height="220" controls>
+            <source src="Videoprojeto2.mp4" type="video/mp4">
+          </video>
+          <video width="320" height="220" controls>
+            <source src="Videoprojeto3.mp4" type="video/mp4">
+          </video>
+            <video width="320" height="220" controls>
+            <source src="Videoprojeto4.mp4" type="video/mp4">
+          </video>  
+          <video width="320" height="220" controls>
+            <source src="Videoroject7.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <!-- Botão próximo -->
+      <button id="nextVideo" style="padding:10px 16px;background:#22c55e;color:#fff;border:none;border-radius:8px;cursor:pointer;">&gt;</button>
+
+    </div>
+  </div>
+</section>
+
+<script>
+const trackVideo = document.getElementById('trackVideo');
+const videos = trackVideo.querySelectorAll('video');
+let indexVideo = 0;
+const visibleVideos = 3; // número de vídeos visíveis ao mesmo tempo
+const totalVideos = videos.length;
+
+document.getElementById('prevVideo').onclick = () => {
+    indexVideo--;
+    if(indexVideo < 0) indexVideo = totalVideos - visibleVideos; // volta para o último conjunto
+    trackVideo.style.transform = `translateX(-${indexVideo * (320 + 20)}px)`; // 320px + gap 20px
+};
+
+document.getElementById('nextVideo').onclick = () => {
+    indexVideo++;
+    if(indexVideo > totalVideos - visibleVideos) indexVideo = 0; // volta para o primeiro conjunto
+    trackVideo.style.transform = `translateX(-${indexVideo * (320 + 20)}px)`;
+};
+</script>
+
+
+<script>
+const track = document.getElementById('track');
+const imgs = track.querySelectorAll('img');
+let index = 0;
+const visible = 5; // número de imagens visíveis ao mesmo tempo
+const total = imgs.length;
+
+document.getElementById('prev').onclick = () => {
+    index--;
+    if(index < 0) index = total - visible; // volta para a última
+    track.style.transform = `translateX(-${index * (320 + 20)}px)`;
+};
+
+document.getElementById('next').onclick = () => {
+    index++;
+    if(index > total - visible) index = 0; // volta para a primeira
+    track.style.transform = `translateX(-${index * (320 + 20)}px)`;
+};
+</script>
+
+
+
+<section id="servicos">
+  <div class="container">
+    <h2>Serviços em Pintura Laca</h2>
+    <p class="subtitulo">Soluções sob medida para seu projeto</p>
+
+    <div class="servicos-interativos">
+      <div class="card-servico" data-servico="Laca Alto Brilho">
+        <h3>Laca Alto Brilho</h3>
+        <p>• Acabamento extremamente brilhante e espelhado.
+
+Ideal para móveis modernos e sofisticados, como armários, mesas e estantes.
+
+Destaca cores vivas e proporciona um efeito “premium”.</p>
+        <button>Solicitar orçamento</button>
+      </div>
+        <div class="card-servico" data-servico="Laca Fosca">
+        <h3>Laca Fosca</h3>
+        <p>• Acabamento sem brilho, elegante e discreto.
+
+Dá um ar moderno e minimalista.
+
+Resistente a marcas de dedos e ideal para móveis de uso intenso.</p>
+        <button>Solicitar orçamento</button>
+      </div>
+        <div class="card-servico" data-servico="Lustração">
+        <h3>Lustração</h3>
+        <p>•Técnica de polimento que deixa a superfície perfeitamente lisa e brilhante.
+
+Remove pequenas imperfeições e melhora a durabilidade da pintura.
+
+Pode ser usada como acabamento final sobre a laca.</p>
+        <button>Solicitar orçamento</button>
+      </div>
+      <div class="card-servico" data-servico="Restauração de Móveis">
+        <h3>Restauração de Móveis</h3>
+        <p>• Recuperação de móveis antigos ou danificados.
+
+Inclui limpeza, reparo de riscos, lixamento, pintura e lustração.
+
+Devolve o móvel à aparência original ou até melhor.</p>
+        <button>Solicitar orçamento</button>
+      </div>
+        <div class="card-servico" data-servico="Laca Colorida">
+        <h3>Laca Colorida</h3>
+        <p>• Pintura em cores personalizadas ou tendências do design de interiores.
+
+Pode ser combinada com acabamentos fosco, semi-brilho ou alto brilho.</p>
+        <button>Solicitar orçamento</button>
+      </div>
+      <div class="card-servico" data-servico="Laca anti-risco/Alta Durabilidade">
+        <h3>Laca anti-risco/alta durabilidade</h3>
+        <p>• Acabamento especial resistente a riscos, impactos e desgaste.
+
+Muito usado em móveis de alto tráfego ou comerciais.</p>
+        <button>Solicitar orçamento</button>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+</section>
+
+<section id="sobre">
+  <div class="container">
+    <h2>Sobre o Profissional</h2>
+    <p class="subtitulo">Experiência, técnica e compromisso</p>
+
+    <div class="sobre-box">
+      <div class="sobre-container">
+        <img src="sobre.jpeg">
+        <div class="sobre-texto">
+         <p>
+        Sou <strong>Izaquiel</strong>, profissional especializado em
+        <strong>pintura em laca e acabamento de alto padrão</strong>,
+        atuando com foco em qualidade, precisão e estética.
+      </p>
+      <p>
+        Possuo cursos profissionalizantes na área de pintura, acabamento
+        e tratamento de superfícies, aplicando técnicas modernas e
+        materiais de alta performance.
+      </p>
+      <p>
+        Com <strong>anos de experiência</strong>, atendo clientes
+        residenciais, marcenarias e projetos personalizados,
+        sempre entregando um acabamento refinado e durável.
+      </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="container">
+    <h2>Solicite um Orçamento</h2>
+    <p class="subtitulo">Retorno rápido via WhatsApp</p>
+
+    <div class="contato-wrapper">
+
+      <!-- FORMULÁRIO -->
+      <form class="formulario" id="form-whatsapp">
+        <div class="linha">
+          <div class="grupo">
+            <label>Nome</label>
+            <input id="nome" required>
+          </div>
+          <div class="grupo">
+            <label>Email</label>
+            <input id="email" type="email" required>
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="grupo">
+            <label>Telefone</label>
+            <input id="telefone" required>
+          </div>
+          <div class="grupo">
+            <label>Cidade / Região</label>
+            <input id="regiao" required>
+          </div>
+        </div>
+
+        <div class="grupo">
+          <label>Serviço desejado</label>
+          <select id="assunto" required>
+            <option value="">Selecione</option>
+            <option>Laca Alto Brilho</option>
+            <option>Laca Fosca</option>
+            <option>Restauração</option>
+            <option>Lustração</option>
+            <option>Outros...</option>
+          </select>
+        </div>
+
+        <div class="grupo">
+          <label>Mensagem</label>
+          <textarea id="mensagem" required></textarea>
+        </div>
+
+        <button type="submit">Enviar para WhatsApp</button>
+        <p class="form-info">Atendimento profissional e sem compromisso</p>
+      </form>
+
+      <!-- CONTATO AO LADO -->
+      <div class="contato-info">
+        <h3>Contato Direto</h3>
+
+        <div class="contato-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+          <a href="https://wa.me/5511988208821" target="_blank">
+            (11) 98820-8821
+          </a>
+        </div>
+
+        <div class="contato-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">
+          <a href="https://www.instagram.com/izaquiel.oliveira.5492/" target="_blank">
+            @izaquiel.oliveira.5492
+          </a>
+        </div>
+
+        <div class="contato-item">
+          <strong>Izaquiel Oliveira</strong><br>
+        
+        </div>
+
+        <div class="atendimento-sp">
+          Atendimento em toda São Paulo
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Izaquiel • Laqueação e Lustração Profissional
+</footer>
+<a class="instagram-float" 
+   href="https://www.instagram.com/izaquiel.oliveira.5492/" 
+   target="_blank" 
+   aria-label="Instagram">
+  <img 
+    src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" 
+    alt="Instagram">
+</a>
+
+<a class="whatsapp-float" href="https://wa.me/5511988208821" target="_blank" aria-label="WhatsApp">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+
+<script>
+document.querySelectorAll(".card-servico button").forEach(btn=>{
+  btn.onclick=()=>window.open(
+    "https://wa.me/5511988208821?text="+
+    encodeURIComponent("Olá, gostaria de um orçamento para: "+btn.parentElement.dataset.servico)
+  );
+});
+
+formWhatsapp = document.getElementById("form-whatsapp");
+formWhatsapp.onsubmit = e =>{
+  e.preventDefault();
+  const msg = `
+📋 Orçamento - Pintura em Laca
+
+Nome: ${nome.value}
+Email: ${email.value}
+Telefone: ${telefone.value}
+Região: ${regiao.value}
+Serviço: ${assunto.value}
+
+Mensagem:
+${mensagem.value}
+  `;
+  window.open("https://wa.me/5511988208821?text="+encodeURIComponent(msg));
+};
+</script>
+<!-- MODAL PARA ZOOM DE IMAGENS -->
+<div id="modalZoom" style="
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+">
+    <img id="imgZoom" src="" style="max-width:90%; max-height:90%; border-radius:14px; box-shadow:0 0 25px #000;">
+</div>
+
+<script>
+// Seleciona todas as imagens do carrossel
+const imgsCarrossel = document.querySelectorAll('#track img');
+const modal = document.getElementById('modalZoom');
+const imgZoom = document.getElementById('imgZoom');
+
+// Ao clicar em qualquer imagem
+imgsCarrossel.forEach(img=>{
+    img.style.cursor = "pointer";
+    img.onclick = () => {
+        imgZoom.src = img.src;  // copia a imagem para o modal
+        modal.style.display = "flex"; // mostra o modal
+    };
+});
+
+// Fecha o modal ao clicar fora da imagem
+modal.onclick = e => {
+    if(e.target !== imgZoom){
+        modal.style.display = "none";
+    }
+};
+</script>
+
+
+</body>
+</html>
